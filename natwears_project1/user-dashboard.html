@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="NatWears User Dashboard - View your orders, track delivery, and manage your account">
+  <link rel="stylesheet" href="./CSS/user-dashboard.css">
+  <title>NatWears | My Dashboard</title>
+  <!-- No CSS or JavaScript - pure HTML structure for dashboard -->
+</head>
+<body>
+
+ 
+
+  <!-- ==================== DASHBOARD HEADER ==================== -->
+  <header class="dashboard-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <h1>NatWears</h1>
+        <span>Customer Dashboard</span>
+      </div>
+      <div class="header-actions">
+        <a href="#" class="notifications-badge">🔔 Notifications <span class="badge-count">1</span></a>
+        <a href="#" class="logout-link">🚪 Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN DASHBOARD LAYOUT ==================== -->
+  <div class="dashboard-wrapper">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="dashboard-sidebar">
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#" class="active">📊 Dashboard Overview</a></li>
+          <li><a href="#">📦 My Orders</a></li>
+          <li><a href="#">👤 Profile Settings</a></li>
+          <li><a href="#">📍 Saved Addresses</a></li>
+          <li><a href="#">💳 Payment History</a></li>
+          <li><a href="#">⭐ Wishlist</a></li>
+          <li><a href="#">🔔 Notifications</a></li>
+          <li><a href="#">❓ Help Center</a></li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-support">
+        <p>📞 Need help?</p>
+        <a href="mailto:support@natwears.com">support@natwears.com</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="dashboard-main">
+      
+      <!-- ===== WELCOME BANNER (DISPLAYS USER NAME FROM ORDER) ===== -->
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <h2>Welcome back, <span id="userFullNameDisplay">Valued Customer</span>! 🎉</h2>
+          <p>Your order has been confirmed and is being processed.</p>
+        </div>
+        <div class="delivery-estimate">
+          <span class="delivery-icon">🚚</span>
+          <div>
+            <strong>Est. Delivery:</strong> <span id="deliveryDate">Within 24 hours</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== THANK YOU MODAL / CONFIRMATION SECTION (STATIC BUT SHOWS ORDER SUMMARY) ===== -->
+      <div class="thank-you-section" id="thankYouModal">
+        <div class="thank-you-card">
+          <div class="thank-you-icon">🎉</div>
+          <h2>Thank You for Your Purchase!</h2>
+          <p class="thank-you-message" id="thankYouMessage">
+            Your order has been placed successfully and will be delivered within 24 hours.
+          </p>
+          
+          <!-- ORDER SUMMARY - User details pulled from checkout form -->
+          <div class="order-summary-card">
+            <h3>📋 Order Summary</h3>
+            <div class="summary-details">
+              <div class="summary-row">
+                <span class="summary-label">Customer Name:</span>
+                <span class="summary-value" id="displayFullName">Idris Oyekunle Kazeem</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Delivery Address:</span>
+                <span class="summary-value" id="displayAddress">123 Fashion Avenue, Lagos, 100001</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">City:</span>
+                <span class="summary-value" id="displayCity">Lagos</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Postal Code:</span>
+                <span class="summary-value" id="displayPostalCode">100001</span>
+              </div>
+            </div>
+            
+            <!-- ITEMS PURCHASED -->
+            <div class="items-purchased">
+              <h4>🛍️ Items Purchased</h4>
+              <div class="items-list" id="itemsList">
+                <!-- This will be populated dynamically from cart data -->
+                <div class="item-row">
+                  <span>Oversized Cotton Tee</span>
+                  <span>Qty: 1</span>
+                  <span>$34.99</span>
+                </div>
+                <div class="item-row">
+                  <span>Slim Fit Chinos</span>
+                  <span>Qty: 1</span>
+                  <span>$59.99</span>
+                </div>
+              </div>
+              <div class="order-total">
+                <strong>Total Paid:</strong> <span id="displayTotal">$94.98</span>
+              </div>
+            </div>
+            
+            <div class="delivery-notice">
+              <span>⏰</span>
+              <p><strong>You'll receive your order at your provided address within 24 hours!</strong><br>Our courier will contact you via email/sms with tracking details.</p>
+            </div>
+          </div>
+          
+          <!-- ADMIN CONFIRMATION STATUS (VISIBLE UNTIL ADMIN APPROVES) -->
+          <div class="admin-confirmation-status" id="adminStatus">
+            <div class="status-pending">
+              <span class="status-icon">⏳</span>
+              <h4>Awaiting Admin Confirmation</h4>
+              <p>Your payment is being verified by our admin team. Once confirmed, you'll receive a confirmation email and your order will be processed immediately.</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 50%;"></div>
+              </div>
+              <p class="status-note">⏱️ Estimated verification time: 5-30 minutes</p>
+            </div>
+          </div>
+          
+          <!-- CONFIRMED ORDER SECTION (SHOWS AFTER ADMIN APPROVAL) -->
+          <div class="order-confirmed-section" id="confirmedSection" style="display: none;">
+            <div class="confirmed-badge">
+              <span>✅</span>
+              <h3>Order Confirmed by Admin!</h3>
+            </div>
+            <p>Your payment has been verified. Your items are now being packed for shipment.</p>
+            <div class="delivery-timeline">
+              <div class="timeline-step completed">Order Placed</div>
+              <div class="timeline-step active">Payment Verified</div>
+              <div class="timeline-step">Packing</div>
+              <div class="timeline-step">Shipped</div>
+              <div class="timeline-step">Delivered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== GET NOTIFIED SECTION (NEW DESIGNS) ===== -->
+      <div class="notify-section">
+        <div class="notify-card">
+          <div class="notify-icon">📧</div>
+          <h3>Get notified when new designs are available!</h3>
+          <p>Be the first to know about our latest collections, exclusive drops, and seasonal sales.</p>
+          <form class="notify-form" action="#" method="post">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe to Updates →</button>
+          </form>
+          <p class="notify-note">✨ No spam, only fashion inspiration. Unsubscribe anytime.</p>
+        </div>
+      </div>
+
+      <!-- ===== RECENT ORDERS TABLE ===== -->
+      <div class="recent-orders">
+        <div class="section-header">
+          <h3>📦 Your Recent Orders</h3>
+          <a href="#">View All →</a>
+        </div>
+        <div class="orders-table-wrapper">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#NW-20250421-001</td>
+                <td>Apr 21, 2025</td>
+                <td>3 items</td>
+                <td>$149.97</td>
+                <td><span class="status-badge pending">Pending Admin</span></td>
+                <td><a href="#">Track</a></td>
+              </tr>
+              <tr>
+                <td>#NW-20250415-002</td>
+                <td>Apr 15, 2025</td>
+                <td>2 items</td>
+                <td>$94.98</td>
+                <td><span class="status-badge delivered">Delivered</span></td>
+                <td><a href="#">Reorder</a></td>
+              </tr>
+              <tr>
+                <td>#NW-20250410-003</td>
+                <td>Apr 10, 2025</td>
+                <td>1 item</td>
+                <td>$64.99</td>
+                <td><span class="status-badge shipped">Shipped</span></td>
+                <td><a href="#">Track</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== SAVED ADDRESSES ===== -->
+      <div class="saved-addresses">
+        <div class="section-header">
+          <h3>📍 Saved Delivery Addresses</h3>
+          <button class="add-address-btn">+ Add New Address</button>
+        </div>
+        <div class="address-cards">
+          <div class="address-card">
+            <div class="address-type">Default Address</div>
+            <p><strong>Idris Oyekunle Kazeem</strong></p>
+            <p>123 Fashion Avenue, Ikeja,<br>Lagos State, 100001<br>Nigeria</p>
+            <p>📞 +234 901 234 5678</p>
+            <div class="address-actions">
+              <a href="#">Edit</a> | <a href="#">Delete</a>
+            </div>
+          </div>
+          <div class="address-card">
+            <div class="address-type">Work Address</div>
+            <p><strong>Idris Oyekunle Kazeem</strong></p>
+            <p>15 Corporate Drive, Victoria Island,<br>Lagos, 101233<br>Nigeria</p>
+            <p>📞 +234 902 345 6789</p>
+            <div class="address-actions">
+              <a href="#">Edit</a> | <a href="#">Delete</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== NOTIFICATION SETTINGS ===== -->
+      <div class="notification-settings">
+        <div class="section-header">
+          <h3>🔔 Get Notified About New Designs</h3>
+        </div>
+        <div class="settings-card">
+          <div class="setting-item">
+            <input type="checkbox" id="emailNotify" checked>
+            <label for="emailNotify">Email me when new collections drop</label>
+          </div>
+          <div class="setting-item">
+            <input type="checkbox" id="smsNotify">
+            <label for="smsNotify">SMS alerts for exclusive sales</label>
+          </div>
+          <div class="setting-item">
+            <input type="checkbox" id="designAlert" checked>
+            <label for="designAlert">Get notified when new designs are available</label>
+          </div>
+          <button class="save-settings">Save Preferences</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="dashboard-footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Return Policy</a>
+        <a href="#">Contact Support</a>
+      </div>
+      <div class="footer-copyright">
+        <p>&copy; 2025 NatWears. All rights reserved. | Your style, our passion.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+<script src="./js/user.js"></script>
+</html>

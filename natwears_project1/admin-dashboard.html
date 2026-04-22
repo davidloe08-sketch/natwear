@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="NatWears Admin Dashboard - Manage orders, confirm payments, and notify users">
+  <title>NatWears | Admin Dashboard</title>
+  <link rel="stylesheet" href="./CSS/admin-dashboard.css">
+</head>
+<body>
+
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <h1>🏬 NatWears Admin</h1>
+        <span>Dashboard v2.0</span>
+      </div>
+      <div class="admin-info">
+        <div class="admin-email" id="adminEmailDisplay">izoffun248@gmail.com</div>
+        <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard Wrapper -->
+  <div class="admin-dashboard-wrapper">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <nav class="admin-nav">
+        <ul>
+          <li><a href="#" class="nav-link active" data-section="overview">📊 Dashboard Overview</a></li>
+          <li><a href="#" class="nav-link" data-section="orders">📦 Pending Orders</a></li>
+          <li><a href="#" class="nav-link" data-section="users">👥 User Management</a></li>
+          <li><a href="#" class="nav-link" data-section="payments">💰 Payment Confirmations</a></li>
+          <li><a href="#" class="nav-link" data-section="notifications">📧 Send Notifications</a></li>
+          <li><a href="#" class="nav-link" data-section="delivery">🚚 Delivery Updates</a></li>
+          <li><a href="#" class="nav-link" data-section="analytics">📈 Analytics</a></li>
+          <li><a href="#" class="nav-link" data-section="settings">⚙️ Settings</a></li>
+        </ul>
+      </nav>
+      
+      <div class="admin-stats-summary">
+        <div class="stat-item">
+          <span class="stat-label">Total Users</span>
+          <span class="stat-value" id="totalUsersCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Pending Orders</span>
+          <span class="stat-value" id="pendingOrdersCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Awaiting Payment</span>
+          <span class="stat-value" id="awaitingPaymentCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Delivered Today</span>
+          <span class="stat-value" id="deliveredTodayCount">0</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      
+      <!-- ===== OVERVIEW SECTION ===== -->
+      <section id="overview-section" class="admin-section active">
+        <div class="section-header">
+          <h2>📊 Dashboard Overview</h2>
+          <p>Welcome back, Admin! Here's what's happening today.</p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <h3>Total Registered Users</h3>
+              <div class="stat-number" id="statTotalUsers">0</div>
+              <span class="stat-change">+12 this week</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+              <h3>Pending Orders</h3>
+              <div class="stat-number" id="statPendingOrders">0</div>
+              <span class="stat-change urgent">Requires attention</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <h3>Awaiting Payment Verification</h3>
+              <div class="stat-number" id="statAwaitingPayment">0</div>
+              <span class="stat-change">Verify bank transfers</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🚚</div>
+            <div class="stat-info">
+              <h3>Out for Delivery</h3>
+              <div class="stat-number" id="statOutForDelivery">0</div>
+              <span class="stat-change">On the way</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+          <h3>🔄 Recent Activity</h3>
+          <div class="activity-list" id="activityList">
+            <div class="activity-item">No recent activity</div>
+          </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <h3>⚡ Quick Actions</h3>
+          <div class="action-buttons">
+            <button class="quick-btn" data-action="verify-payments">Verify Pending Payments</button>
+            <button class="quick-btn" data-action="confirm-orders">Confirm Pending Orders</button>
+            <button class="quick-btn" data-action="send-updates">Send Delivery Updates</button>
+            <button class="quick-btn" data-action="view-users">View All Users</button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ===== PENDING ORDERS SECTION ===== -->
+      <section id="orders-section" class="admin-section">
+        <div class="section-header">
+          <h2>📦 Pending Orders</h2>
+          <p>Review and confirm orders before processing</p>
+        </div>
+        
+        <div class="orders-filter">
+          <select id="orderStatusFilter">
+            <option value="all">All Orders</option>
+            <option value="pending">Pending Payment</option>
+            <option value="confirmed">Payment Confirmed</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+          </select>
+          <input type="text" id="orderSearch" placeholder="Search by order ID or customer name">
+        </div>
+        
+        <div class="orders-table-container">
+          <table class="admin-table orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment Status</th>
+                <th>Order Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr class="empty-row">
+                <td colspan="9">No orders found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      
+      <!-- ===== USER MANAGEMENT SECTION ===== -->
+      <section id="users-section" class="admin-section">
+        <div class="section-header">
+          <h2>👥 User Management</h2>
+          <p>View and manage all registered users</p>
+          <button class="export-btn" id="exportUsersBtn">📥 Export Users Data</button>
+        </div>
+        
+        <div class="users-filter">
+          <input type="text" id="userSearch" placeholder="Search by name or email">
+          <select id="userSort">
+            <option value="recent">Most Recent</option>
+            <option value="oldest">Oldest First</option>
+            <option value="orders">Most Orders</option>
+          </select>
+        </div>
+        
+        <div class="users-table-container">
+          <table class="admin-table users-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Total Orders</th>
+                <th>Total Spent</th>
+                <th>Join Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr class="empty-row">
+                <td colspan="9">No users registered yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      
+      <!-- ===== PAYMENT CONFIRMATIONS SECTION ===== -->
+      <section id="payments-section" class="admin-section">
+        <div class="section-header">
+          <h2>💰 Payment Confirmations</h2>
+          <p>Verify bank transfers and confirm payments before users can access their dashboard</p>
+        </div>
+        
+        <div class="payments-pending-list">
+          <h3>⏳ Pending Payment Verifications</h3>
+          <div class="payments-container" id="pendingPaymentsList">
+            <p>Loading pending payments...</p>
+          </div>
+        </div>
+        
+        <div class="confirmed-payments">
+          <h3>✅ Recently Confirmed Payments</h3>
+          <div class="confirmed-list" id="confirmedPaymentsList">
+            <p>No confirmed payments yet</p>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ===== SEND NOTIFICATIONS SECTION ===== -->
+      <section id="notifications-section" class="admin-section">
+        <div class="section-header">
+          <h2>📧 Send Notifications to Users</h2>
+          <p>Notify users about order status, delivery updates, and promotions</p>
+        </div>
+        
+        <div class="notification-types">
+          <div class="notification-card">
+            <div class="notif-icon">✅</div>
+            <h4>Order Approved</h4>
+            <p>Notify user that their order has been approved and is being processed</p>
+            <button class="send-notif-btn" data-type="approved">Send to Selected</button>
+          </div>
+          
+          <div class="notification-card">
+            <div class="notif-icon">🚚</div>
+            <h4>Order On The Way</h4>
+            <p>Notify user that their items are on the way to their address</p>
+            <button class="send-notif-btn" data-type="ontheway">Send to Selected</button>
+          </div>
+          
+          <div class="notification-card">
+            <div class="notif-icon">📦</div>
+            <h4>Items Delivered</h4>
+            <p>Notify user that items have arrived at their provided address</p>
+            <button class="send-notif-btn" data-type="delivered">Send to Selected</button>
+          </div>
+          
+          <div class="notification-card">
+            <div class="notif-icon">🙏</div>
+            <h4>Thank You Message</h4>
+            <p>Send appreciation for patronage and encourage future orders</p>
+            <button class="send-notif-btn" data-type="thankyou">Send to Selected</button>
+          </div>
+        </div>
+        
+        <div class="custom-notification">
+          <h3>✏️ Custom Notification</h3>
+          <div class="custom-notif-form">
+            <select id="notifyUserSelect">
+              <option value="all">All Users</option>
+              <option value="pending">Users with Pending Orders</option>
+              <option value="delivered">Recently Delivered</option>
+            </select>
+            <input type="text" id="notifySubject" placeholder="Subject">
+            <textarea id="notifyMessage" rows="4" placeholder="Write your message here..."></textarea>
+            <button id="sendCustomNotification">Send Notification</button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ===== DELIVERY UPDATES SECTION ===== -->
+      <section id="delivery-section" class="admin-section">
+        <div class="section-header">
+          <h2>🚚 Delivery Updates</h2>
+          <p>Update delivery status and notify users about their order progress</p>
+        </div>
+        
+        <div class="delivery-status-update">
+          <h3>Update Order Delivery Status</h3>
+          <div class="delivery-form">
+            <select id="deliveryOrderSelect">
+              <option value="">Select an order</option>
+            </select>
+            <select id="deliveryStatusSelect">
+              <option value="processing">Processing</option>
+              <option value="shipped">On The Way to Address</option>
+              <option value="delivered">Delivered Successfully</option>
+            </select>
+            <input type="text" id="deliveryNote" placeholder="Optional note for user (e.g., tracking number)">
+            <button id="updateDeliveryStatus">Update Status & Notify User</button>
+          </div>
+        </div>
+        
+        <div class="active-deliveries">
+          <h3>🚚 Active Deliveries</h3>
+          <div class="deliveries-list" id="activeDeliveriesList">
+            <p>No active deliveries</p>
+          </div>
+        </div>
+        
+        <div class="delivery-history">
+          <h3>📋 Delivery History</h3>
+          <div class="delivery-history-list" id="deliveryHistoryList">
+            <p>No delivery history</p>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ===== ANALYTICS SECTION ===== -->
+      <section id="analytics-section" class="admin-section">
+        <div class="section-header">
+          <h2>📈 Sales Analytics</h2>
+          <p>View revenue, order trends, and user statistics</p>
+        </div>
+        
+        <div class="analytics-cards">
+          <div class="analytics-card">
+            <h4>Total Revenue</h4>
+            <div class="analytics-value" id="totalRevenue">$0</div>
+          </div>
+          <div class="analytics-card">
+            <h4>Total Orders</h4>
+            <div class="analytics-value" id="totalOrdersCount">0</div>
+          </div>
+          <div class="analytics-card">
+            <h4>Average Order Value</h4>
+            <div class="analytics-value" id="avgOrderValue">$0</div>
+          </div>
+          <div class="analytics-card">
+            <h4>Conversion Rate</h4>
+            <div class="analytics-value" id="conversionRate">0%</div>
+          </div>
+        </div>
+        
+        <div class="top-products">
+          <h3>🏆 Top Selling Products</h3>
+          <div class="top-products-list" id="topProductsList">
+            <p>No data available</p>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ===== SETTINGS SECTION ===== -->
+      <section id="settings-section" class="admin-section">
+        <div class="section-header">
+          <h2>⚙️ Admin Settings</h2>
+          <p>Configure system preferences and account settings</p>
+        </div>
+        
+        <div class="settings-form">
+          <div class="setting-group">
+            <h3>Account Settings</h3>
+            <div class="setting-field">
+              <label>Admin Email</label>
+              <input type="email" id="adminEmailSetting" value="izoffun248@gmail.com" disabled>
+            </div>
+            <div class="setting-field">
+              <label>Change Password</label>
+              <input type="password" id="newPassword" placeholder="New password">
+              <input type="password" id="confirmPassword" placeholder="Confirm password">
+              <button id="changePasswordBtn">Update Password</button>
+            </div>
+          </div>
+          
+          <div class="setting-group">
+            <h3>Notification Templates</h3>
+            <div class="template-editor">
+              <label>Order Approved Template</label>
+              <textarea id="approvedTemplate" rows="3">Dear {customer}, your order #{orderId} has been approved! We are now processing your items.</textarea>
+            </div>
+            <div class="template-editor">
+              <label>On The Way Template</label>
+              <textarea id="onthewayTemplate" rows="3">Dear {customer}, your order #{orderId} is on the way to {address}! Expected delivery within 24 hours.</textarea>
+            </div>
+            <div class="template-editor">
+              <label>Delivered Template</label>
+              <textarea id="deliveredTemplate" rows="3">Dear {customer}, your order #{orderId} has arrived at {address}! Thank you for shopping with NatWears.</textarea>
+            </div>
+            <div class="template-editor">
+              <label>Thank You Template</label>
+              <textarea id="thankyouTemplate" rows="3">Dear {customer}, thank you for your patronage! We truly appreciate your business and look forward to serving you with more amazing designs. Stay stylish with NatWears!</textarea>
+            </div>
+            <button id="saveTemplatesBtn">Save Templates</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="admin-footer">
+    <div class="footer-content">
+      <p>&copy; 2025 NatWears Admin Dashboard | Secured Admin Area</p>
+      <p>Only authorized personnel: izoffun248@gmail.com</p>
+    </div>
+  </footer>
+
+  <script src="./js/admin-dashboard.js"></script>
+</body>
+</html>
